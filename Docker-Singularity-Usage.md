@@ -1,1 +1,58 @@
-Welcome to the QuickAnnotator wiki!
+### Docker requirements
+Docker is a set of platform as a service products that use OS-level virtualization to deliver software in packages called containers. Containers are isolated from one another and bundle their own software, libraries and configuration files.
+
+In order to use Docker version of QA, user needs:
+1. Nvidia driver supporting cuda. See documentation, [here](https://docs.nvidia.com/deploy/cuda-compatibility/index.html).
+2. Docker Engine. See documentation, [here](https://docs.docker.com/engine/install/)
+3. Nvidia-docker https://github.com/NVIDIA/nvidia-docker
+
+PS: [Docker Desktop](https://github.com/choosehappy/QuickAnnotator/wiki/Frequently-Asked-Questions#how-to-install-docker-desktop) is an easy-to-install application for your Mac or Windows environment that enables you to build and share containerized applications and microservices. Docker Desktop includes Docker Engine, Docker CLI client, Docker Compose, Notary, Kubernetes, and Credential Helper.
+
+Depending on your cuda version, we provide Dockerfiles for *cuda_10* and *cuda_11*.
+
+To start the server, run either:
+`docker build -t quick_annotator -f cuda_10/Dockerfile .` 
+or 
+`docker build -t quick_annotator -f cuda_11/Dockerfile .`
+from the *QuickAnnotator* folder.
+
+When the docker image is done building, it can be run by typing:
+
+`docker run --gpus all -p 5555:5555 quick_annotator`
+
+*Note:* This command will forward port 5555 from the computer to port 5555 of the container, where our flask server is running as specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). It is critical that these numbers match in 3 places (2 on the command line and one in the config.ini). If this port is occupied on your machine, for example by another user or process, you will need to change both the value in the config.ini, rebuild the docker container, and then use the same value in the docker run command.
+
+### Singularity requirements
+Singularity provides a single universal on-ramp from developers’ workstations to local resources, the cloud, and all the way to edge.
+
+In order to use Singulariy version of QA, user needs:
+1. Nvidia driver supporting cuda. See documentation, [here](https://docs.nvidia.com/deploy/cuda-compatibility/index.html)
+2. Install Singularity, [here](https://sylabs.io/guides/3.7/user-guide/quick_start.html)
+3. Sign up for Sylabs.io, [here](https://sylabs.io/). (PS: users need to build from remote if they do not have Root access, which requires the registration for Sylabs)
+
+Depending on your cuda version, we provide Singularity Recipe files for *cuda_10* and *cuda_11*.
+
+To build the Singularity Image Format (SIF) of QA:
+1. Users need to remote login. (Note: QA_token needs to be put under the directory for login)
+```
+export SINGULARITY_DOCKER_USERNAME=-------
+export SINGULARITY_DOCKER_PASSWORD=------- 
+singularity remote login --tokenfile QA_token
+```
+
+2. To build SIF of QA, run either: `singularity build --remote --force /mnt/data/home/$CaseID/singularityQA10.sif cuda_10/Singularity10` 
+   or
+   `singularity build --remote --force /mnt/data/home/$CaseID/singularityQA11.sif cuda_11/Singularity11` from the *QuickAnnotator* folder.
+   
+3. When the SIF is done build, it can be run by: 
+`singularity run --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
+  
+*Note:* This command will forward you to port 5555 by default, where is specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). If this port is occupied on your machine, for example by another user or process, you will need to change in the *config.ini* of your QuickAnnotator rather htan container's.
+ 
+*Note:* */mnt/data/home/$CaseID/singularityQA10.sif* is the out directory, which could be modified based on users' preference. We recommend users to build the SIF files under data or scratch folder under the assumption that users run Singularity in a server.
+   
+*Note:* We recommend users to confirm that Nvidia support is successfully enabled before running a singularity container: user should use *nvidia-smi* command inside the container.
+```
+singularity shell --nv /mnt/data/home/$CaseID/singularity10.sif
+Nvidia-smi
+```
