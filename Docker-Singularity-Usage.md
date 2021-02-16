@@ -28,21 +28,20 @@ Singularity provides a single universal on-ramp from developers’ workstations 
 In order to use Singulariy version of QA, user needs:
 1. Nvidia driver supporting cuda. See documentation, [here](https://docs.nvidia.com/deploy/cuda-compatibility/index.html)
 2. Install Singularity, [here](https://sylabs.io/guides/3.7/user-guide/quick_start.html)
-3. Sign up for Sylabs.io, [here](https://sylabs.io/). (PS: users need to build from remote if they do not have Root access, which requires the registration for Sylabs)
 
 Depending on your cuda version, we provide Singularity Recipe files for *cuda_10* and *cuda_11*.
 
-To build the Singularity Image Format (SIF) of QA:
-1. Users need to remote login. (Note: QA_token needs to be put under the directory for login)
+To build the Singularity Image Format (SIF) of QA, users need to ask for *--fakeroot* privilege from the administrator.
+1. Users need to set environment variable (the environment variables should be set to different locations according to use cases)
 ```
-export SINGULARITY_DOCKER_USERNAME=-------
-export SINGULARITY_DOCKER_PASSWORD=------- 
-singularity remote login --tokenfile QA_token
+   SINGULARITY_TMPDIR=/mnt/data/home/$CaseID/sing_cache 
+   SINGULARITY_CACHEDIR=/mnt/data/home/$CaseID/sing_cache 
 ```
+Note: The location for temporary directories defaults to */tmp*. The temporary directory used during a build must be on a filesystem that has enough space to hold the entire container image, uncompressed, including any temporary files that are created and later removed during the build. You may need to set *SINGULARITY_TMPDIR* when building a large container on a system which has a small */tmp* filesystem.
 
-2. To build SIF of QA, run either: `singularity build --remote --force /mnt/data/home/$CaseID/singularityQA10.sif cuda_10/Singularity10` 
+2. To build SIF of QA, run either: `singularity build --fakeroot --force /mnt/data/home/$CaseID/QATestSin10.sif cuda_10/Singularity10` 
    or
-   `singularity build --remote --force /mnt/data/home/$CaseID/singularityQA11.sif cuda_11/Singularity11` from the *QuickAnnotator* folder.
+   `singularity build --fakeroot --force /mnt/data/home/$CaseID/singularityQA11.sif cuda_11/Singularity11` from the *QuickAnnotator* folder.
    
 3. When the SIF is done build, it can be run by: 
 `singularity run --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
