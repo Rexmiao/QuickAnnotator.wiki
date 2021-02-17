@@ -6,3 +6,24 @@ This part serves as a supplementary material for the Docker Tutorial in Readme.m
 We received messages that some user *'loss'* their data after *re-run* the QA image. This is because they are actually creating another container (copy) of the QA image and assigned different *CONTAINER_ID*.
 
 User could check all images available by `docker images` and list all running containers by `docker ps`. The user could look up an exited container ID by `docker ps -a`.
+
+
+### Singularity Cache
+To make downloading images for build and pull faster and less redundant, Singularity uses a caching strategy. By default, Singularity will create a set of folders in your *$HOME* directory for docker layers, Cloud library images, and metadata.
+```
+    $HOME/.singularity/cache/library
+    $HOME/.singularity/cache/oci
+    $HOME/.singularity/cache/oci-tmp
+```
+One of the most common errors happening during singularity building is *Disk Quota Exceeded*. The user should first check cache with
+```
+    singularity cache list
+```
+It’s worth noting that by running the following command: (with no flags)
+```
+    singularity cache clean
+```
+By default will just clean the blob cache, but if you do:
+```
+    singularity cache clean --all
+``` 

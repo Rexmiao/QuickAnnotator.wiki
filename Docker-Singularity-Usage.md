@@ -33,16 +33,16 @@ When the docker image is done building, it can be run by typing:
 Singularity provides a single universal on-ramp from developers’ workstations to local resources, the cloud, and all the way to edge.
 
 In order to use Singulariy version of QA, user needs:
-1. Nvidia driver supporting cuda. See documentation, [here](https://docs.nvidia.com/deploy/cuda-compatibility/index.html)
-2. Install Singularity, [here](https://sylabs.io/guides/3.7/user-guide/quick_start.html)
+- Nvidia driver supporting cuda. See documentation, [here](https://docs.nvidia.com/deploy/cuda-compatibility/index.html)
+- Install Singularity, [here](https://sylabs.io/guides/3.7/user-guide/quick_start.html)
 
 Depending on your cuda version, we provide Singularity Recipe files for *cuda_10* and *cuda_11*.
 
 To build the Singularity Image Format (SIF) of QA, users need to ask for *--fakeroot* privilege from the administrator.
 1. Users need to set environment variable (the environment variables should be set to different locations according to use cases)
 ```
-   SINGULARITY_TMPDIR=/mnt/data/home/$CaseID/sing_cache 
-   SINGULARITY_CACHEDIR=/mnt/data/home/$CaseID/sing_cache 
+   export SINGULARITY_TMPDIR=/mnt/data/home/$CaseID/sing_cache 
+   export SINGULARITY_CACHEDIR=/mnt/data/home/$CaseID/sing_cache 
 ```
 Note: The location for temporary directories defaults to */tmp*. The temporary directory used during a build must be on a filesystem that has enough space to hold the entire container image, uncompressed, including any temporary files that are created and later removed during the build. You may need to set *SINGULARITY_TMPDIR* when building a large container on a system which has a small */tmp* filesystem.
 
@@ -50,13 +50,14 @@ Note: The location for temporary directories defaults to */tmp*. The temporary d
    or
    `singularity build --fakeroot --force /mnt/data/home/$CaseID/singularityQA11.sif cuda_11/Singularity11` from the *QuickAnnotator* folder.
    
+   (*Note:* */mnt/data/home/$CaseID/singularityQA10.sif* is the output directory, which could be modified based on users' preference. We recommend users to build the SIF files under data or scratch folder under the assumption that users run Singularity in a server.)
+   
+
 3. When the SIF is done build, it can be run by: 
 `singularity run --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
   
 *Note:* This command will forward you to port 5555 by default, where is specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). If this port is occupied on your machine, for example by another user or process, you will need to change in the *config.ini* of your QuickAnnotator rather htan container's.
  
-*Note:* */mnt/data/home/$CaseID/singularityQA10.sif* is the out directory, which could be modified based on users' preference. We recommend users to build the SIF files under data or scratch folder under the assumption that users run Singularity in a server.
-   
 *Note:* We recommend users to confirm that Nvidia support is successfully enabled before running a singularity container: user should use *nvidia-smi* command inside the container.
 ```
 singularity shell --nv /mnt/data/home/$CaseID/singularity10.sif
