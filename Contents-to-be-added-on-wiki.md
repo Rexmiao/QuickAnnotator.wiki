@@ -7,6 +7,21 @@ We received messages that some user *'loss'* their data after *re-run* the QA im
 
 User could check all images available by `docker images` and list all running containers by `docker ps`. The user could look up an exited container ID by `docker ps -a`.
 
+### Remove dangling images
+Most users will user QA's docker image on a server, so it is important to clean unused images because insufficient quota is one of the most common erros. 
+
+Docker images consist of multiple layers. Dangling images are layers that have no relationship to any tagged images. They no longer serve a purpose and consume disk space. They can be located by adding the filter flag, *-f* with a value of *dangling=true* to the docker images command. When you’re sure you want to delete them, you can use the docker image prune command:
+
+User can list the images by
+```
+    docker images -f dangling=true
+```
+User can remove the images by
+```
+    docker image prune
+```
+
+
 
 ### Singularity Cache
 To make downloading images for build and pull faster and less redundant, Singularity uses a caching strategy. By default, Singularity will create a set of folders in your *$HOME* directory for docker layers, Cloud library images, and metadata.
