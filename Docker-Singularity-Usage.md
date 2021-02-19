@@ -57,8 +57,7 @@ Note: The location for temporary directories defaults to */tmp*. The temporary d
 3. When the SIF is done build, it can be run by: 
 `singularity run --bind /data/rxm723/QuickAnnotator:$HOME --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
   
-In the above command, `--bind /data/rxm723/QuickAnnotator:$HOME` mounts the QA on host file system to the QA inside the container. `/data/$CaseID/QuickAnnotator` should be the QA path on your host file system. (*$HOME*, a home directory, also called a login directory, is the directory on Unix-like operating systems that serves as the repository for a user's personal files, directories and programs. It is also the directory that a user is first in after logging into the system.)
-
+In the above command, `--bind /data/rxm723/QuickAnnotator:/opt/quick_annotator` mounts the QA on host file system to the QA inside the container. `/data/$CaseID/QuickAnnotator` should be the QA path on your host file system. 
 
 *Note:* This command will forward you to port 5555 by default, where is specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). If this port is occupied on your machine, for example by another user or process, you will need to change in the *config.ini* of your QuickAnnotator.
  
