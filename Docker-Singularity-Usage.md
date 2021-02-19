@@ -25,10 +25,11 @@ from the *QuickAnnotator* folder.
 
 When the docker image is done building, it can be run by typing:
 
-`docker run --gpus all -p 5555:5555 quick_annotator`
+`docker run --gpus all -v /data/$CaseID/QuickAnnotator:/opt/quick_annotator -p 5555:5555 quick_annotator`
 
-*Note:* This command will forward port 5555 from the computer to port 5555 of the container, where our flask server is running as specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). It is critical that these numbers match in 3 places (2 on the command line and one in the config.ini). If this port is occupied on your machine, for example by another user or process, you will need to change both the value in the config.ini, rebuild the docker container, and then use the same value in the docker run command.
+In the above command, `-v /data/$CaseID/QuickAnnotator:/opt/quick_annotator` mounts the QA on host file system to the QA inside the container. `/data/$CaseID/QuickAnnotator` should be the QA path on your host file system, `/opt/quick_annotator` is the QA path inside the container, which is specified in the *Dockerfile*.
 
+*Note:* This command will forward port 5555 from the computer to port 5555 of the container, where our flask server is running as specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). The port number should match the config of running QA on host file system.
 ### Singularity requirements
 Singularity provides a single universal on-ramp from developers’ workstations to local resources, the cloud, and all the way to edge.
 
@@ -54,12 +55,16 @@ Note: The location for temporary directories defaults to */tmp*. The temporary d
    
 
 3. When the SIF is done build, it can be run by: 
-`singularity run --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
+`singularity run --bind /data/rxm723/QuickAnnotator:$HOME --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
   
-*Note:* This command will forward you to port 5555 by default, where is specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). If this port is occupied on your machine, for example by another user or process, you will need to change in the *config.ini* of your QuickAnnotator rather htan container's.
+In the above command, `--bind /data/rxm723/QuickAnnotator:$HOME` mounts the QA on host file system to the QA inside the container. `/data/$CaseID/QuickAnnotator` should be the QA path on your host file system. (*$HOME*, a home directory, also called a login directory, is the directory on Unix-like operating systems that serves as the repository for a user's personal files, directories and programs. It is also the directory that a user is first in after logging into the system.)
+
+
+*Note:* This command will forward you to port 5555 by default, where is specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). If this port is occupied on your machine, for example by another user or process, you will need to change in the *config.ini* of your QuickAnnotator.
  
 *Note:* We recommend users to confirm that Nvidia support is successfully enabled before running a singularity container: user should use *nvidia-smi* command inside the container.
 ```
 singularity shell --nv /mnt/data/home/$CaseID/singularity10.sif
 Nvidia-smi
 ```
+It is not necessary to specify bind path when checking Nvidia enabling when using *singularity shell*.
