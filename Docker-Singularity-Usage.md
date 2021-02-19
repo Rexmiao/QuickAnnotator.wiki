@@ -55,7 +55,7 @@ Note: The location for temporary directories defaults to */tmp*. The temporary d
    
 
 3. When the SIF is done build, it can be run by: 
-`singularity run --bind /data/rxm723/QuickAnnotator:$HOME --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
+`singularity run --bind /data/rxm723/QuickAnnotator:/opt/quick_annotator --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
   
 In the above command, `--bind /data/rxm723/QuickAnnotator:/opt/quick_annotator` mounts the QA on host file system to the QA inside the container. `/data/$CaseID/QuickAnnotator` should be the QA path on your host file system. 
 
