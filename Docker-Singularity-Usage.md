@@ -25,9 +25,9 @@ from the *QuickAnnotator* folder.
 
 When the docker image is done building, it can be run by typing:
 
-`docker run --gpus all -v /data/$CaseID/QuickAnnotator:/opt/quick_annotator -p 5555:5555 quick_annotator`
+`docker run --gpus all -v /data/$CaseID/QuickAnnotator:/opt/QuickAnnotator -p 5555:5555 quick_annotator`
 
-In the above command, `-v /data/$CaseID/QuickAnnotator:/opt/quick_annotator` mounts the QA on host file system to the QA inside the container. `/data/$CaseID/QuickAnnotator` should be the QA path on your host file system, `/opt/quick_annotator` is the QA path inside the container, which is specified in the *Dockerfile*.
+In the above command, `-v /data/$CaseID/QuickAnnotator:/opt/QuickAnnotator` mounts the QA on host file system to the QA inside the container. `/data/$CaseID/QuickAnnotator` should be the QA path on your host file system, `/opt/quick_annotator` is the QA path inside the container, which is specified in the *Dockerfile*.
 
 *Note:* This command will forward port 5555 from the computer to port 5555 of the container, where our flask server is running as specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). The port number should match the config of running QA on host file system.
 ### Singularity requirements
@@ -55,9 +55,9 @@ Note: The location for temporary directories defaults to */tmp*. The temporary d
    
 
 3. When the SIF is done build, it can be run by: 
-`singularity run --bind /data/rxm723/QuickAnnotator:/opt/quick_annotator --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
+`singularity run --bind /data/rxm723/QuickAnnotator:/opt/QuickAnnotator --nv /mnt/data/home/$CaseID/singularity10.sif`, where the *--nv* enables GPU usage.
   
-In the above command, `--bind /data/rxm723/QuickAnnotator:/opt/quick_annotator` mounts the QA on host file system to the QA inside the container. `/data/$CaseID/QuickAnnotator` should be the QA path on your host file system. 
+In the above command, `--bind /data/rxm723/QuickAnnotator:/opt/QuickAnnotator` mounts the QA on host file system to the QA inside the container. `/data/$CaseID/QuickAnnotator` should be the QA path on your host file system. 
 
 *Note:* This command will forward you to port 5555 by default, where is specified in the [config.ini](https://github.com/choosehappy/QuickAnnotator/blob/main/config/config.ini#L6). If this port is occupied on your machine, for example by another user or process, you will need to change in the *config.ini* of your QuickAnnotator.
  
