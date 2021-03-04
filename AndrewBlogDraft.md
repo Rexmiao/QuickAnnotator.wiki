@@ -163,7 +163,7 @@ Users can also decide where to annotate by moving the selection square on the *A
 
 The annotations would be saved under the *mask* folder; the annotation ROI would be saved under the *roi_mask* folder.
 
-##### 8. Train a classifier, and then check prediction results when the model is ready
+##### 12. Train a classifier, and then check prediction results when the model is ready
 Like the red arrow shows, the user clicks on *Retrain Dl From base* to train a new model.
 
 As the blue arrow points, the prediction result is *red*, indicating that the prediction layer is not available since there is no model available.
@@ -174,13 +174,26 @@ see [Navigation Bar](https://github.com/choosehappy/QuickAnnotator/wiki/Annotati
     <img src="AndrewBlog/User_Check_Prediction.png"/>
 </div>
 
-#### 9. Select a patch from the image, import the deep learning output, and modify based on that.
+#### 13. Select a patch from the image, import the deep learning output, and modify based on that.
 See more details [here](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#annotation-window-).
 <div align="center">
-    <img src="images/UserManual_Review_Revise_Accept.gif"/>
+    <img src="AndrewBlog/Tubule_correction.gif"/>
 </div>
 
-#### 10. Repeat 6-9.
+##### 14. Repeat 10-13.
+The essential task of QA is to quickly generate histologic annotations with minial training data and time. This step is to develop a sophisticated enough model to rapidly bootstrap annotations.
 
-#### 11. Download DL model, output, or annotation files by clicking Download in the top menu bar.
+For example, in our first round result, the prediction gives good reulsts on the outside boundaries, but unexpected holes in the middle. (red arrows) Hence, the user should focus on the regions where they want to improve when training models.
 
+<div align="center">
+    <img src="AndrewBlog/Tubule_Where_to_correct.png"/>
+</div>
+
+##### 15. Largely Accept Predictions.
+When the model is trained well enough, the user could start to largely accept prediction result, saving annotation times in magnitudes.
+<div align="center">
+    <img src="AndrewBlog/Tubule_Largely_Accept.gif"/>
+</div>
+
+#### 16. Download DL model, output, or annotation files by clicking Download in the top menu bar.
+The user could also export their annotations work including masks, prediction, and trained models.
