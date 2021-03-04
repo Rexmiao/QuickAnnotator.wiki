@@ -40,28 +40,111 @@ The user should specify each parameter respectively. A sample command would be
     <img src="AndrewBlog/Tubule_slides_library.png"/>
 </div>
 
-##### 2. Open terminal, go to QA's directory
+This is a sample image tiles divided from a WSI images.
+
+##### 4. Setting configure file
+The user would like to set the configuration file, *QuickAnnotator\config\config.ini*
+
+```angular2html
+[common]
+patchsize = 256
+[flask]
+debug = False
+port = 5555
+clear_stale_jobs_at_start = True
+log_level = DEBUG
+[cuda]
+gpuid = 0
+[sqlalchemy]
+database_uri = sqlite:///data.db
+echo = True
+delete_old_jobs_at_start = True
+[pooling]
+npoolthread = 4
+[train_ae]
+numepochs = 1000
+num_epochs_earlystop = 100
+num_min_epochs = 300
+numimages = 32
+batchsize = 32 
+patchsize =  ${common:patchsize}
+#-1 implies either 0 for windows, for number of cpus for linux
+numworkers = 0
+[train_tl]
+numepochs = 1000
+num_epochs_earlystop = 100
+num_min_epochs = 300
+batchsize = 8
+patchsize =  ${common:patchsize}
+edgeweight = 2
+#-1 implies compute from images, default is .5
+pclass_weight = -1
+#-1 implies either 0 for windows, for number of cpus for linux
+numworkers = 0
+fillbatch = True
+[make_patches]
+patchsize =  ${common:patchsize}
+[make_embed]
+patchsize =  ${common:patchsize}
+batchsize = 32 
+[get_prediction]
+#can be larger depending on memory size
+batchsize = 8
+patchsize =  ${common:patchsize}
+[frontend]
+# how many seconds to sleep between checking with the server if an object is ready yet:
+retry_seconds = 5
+[superpixel]
+batchsize = 32 
+patchsize =  ${common:patchsize}
+# desired approximate *width* of _superpixel cell_ in pixels, will be used to determine number of segments
+approxcellsize = 20 
+compactness = .01 
+command_to_use = make_superpixel_dl.py 
 ```
-cd quick_annotator
-python QA.py
+User should pay attention to the assigned *gpuid*, default 0 standing for the first available GPU in the system.
+
+User could set *numepochs, num_epochs_earlystop, num_min_epochs* parameters, which could be adjusted based how much training the user would like to apply.
+
+##### 5. Check GPU usage:
+User could verify GPU supports with 
+```
+    nvidia-smi
+```
+When the cuda is successfully enabled, it should be 
+<div align="center">
+    <img src="AndrewBlog/GPU_Nvidia_smi.png"/>
+</div>
+Note: this assumes that the Quick Annotator is installed and ran from local computer. Details about setting up environment could be found @ https://github.com/choosehappy/QuickAnnotator.
+
+### Uploading Steps
+##### 6. Open terminal, go to QuickAnnotator's directory
+```
+    cd quick_annotator
+    python QA.py
 ``` 
-##### 3. Open Chrome, go to
+Note: this assumes that the Quick Annotator is installed and ran from local computer. Details about setting up environment could be found @ https://github.com/choosehappy/QuickAnnotator.
+
+##### 7. Open Chrome, go to
 ```
-http://localhost:5555
+    http://localhost:5555
 ```
-The user could change the port number in the *config.ini* file.
-##### 4. Create a new project, add images to the project
+The user could change the port number in the *config.ini* file. 
+
+Note: the schema should be *HTTP* instead of *HTTPS*.
+##### 8. Create a new project, add images to the project
 <div align="center">
-    <img src="images/UserManual_CreateProject.gif"/>
+    <img src="AndrewBlog/User_Create_Project.png"/>
 </div>
 
-##### 5. Follow instruction on the page: Make Patches, (Re)train Model 0, Embed Patches, View Embedding
+##### 9. Follow instruction on the page: Make Patches, (Re)train Model 0, Embed Patches, View Embedding
 
-The image below shows, make patches successfully completed, and the next step is *(Re)train Model* which trains for [AutoEncoder](https://github.com/choosehappy/QuickAnnotator/wiki/Image-List-Page#retrain-model-0). When the *AutoEncoder* is ready, the user will *Embed Patches* and *View Embedding*, which directs the user to *Embedding Page*.
-
+The image below shows, make patches successfully completed.
 <div align="center">
-    <img src="images/UserManual_Make_Patches.png"/>
+    <img src="AndrewBlog/User_Make_Patches.png"/>
 </div>
+
+The next step is *(Re)train Model* which trains for [AutoEncoder](https://github.com/choosehappy/QuickAnnotator/wiki/Image-List-Page#retrain-model-0). When the *AutoEncoder* is ready, the user will *Embed Patches* and *View Embedding*, which directs the user to *Embedding Page*.
 
 ##### 6. Go to *Embedding Page*, hover over a dot, and direct to annotation page to make annotations
 Users can also decide where to annotate by moving the selection square on the *Annotation Page*.
