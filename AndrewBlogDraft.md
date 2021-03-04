@@ -115,6 +115,7 @@ When the cuda is successfully enabled, it should be
 <div align="center">
     <img src="AndrewBlog/GPU_Nvidia_smi.png"/>
 </div>
+
 Note: this assumes that the Quick Annotator is installed and ran from local computer. Details about setting up environment could be found @ https://github.com/choosehappy/QuickAnnotator.
 
 ### Uploading Steps
@@ -137,6 +138,7 @@ Note: the schema should be *HTTP* instead of *HTTPS*.
     <img src="AndrewBlog/User_Create_Project.png"/>
 </div>
 
+### Annotation and Training Steps
 ##### 9. Follow instruction on the page: Make Patches, (Re)train Model 0, Embed Patches, View Embedding
 
 The image below shows, make patches successfully completed.
@@ -146,13 +148,20 @@ The image below shows, make patches successfully completed.
 
 The next step is *(Re)train Model* which trains for [AutoEncoder](https://github.com/choosehappy/QuickAnnotator/wiki/Image-List-Page#retrain-model-0). When the *AutoEncoder* is ready, the user will *Embed Patches* and *View Embedding*, which directs the user to *Embedding Page*.
 
-##### 6. Go to *Embedding Page*, hover over a dot, and direct to annotation page to make annotations
-Users can also decide where to annotate by moving the selection square on the *Annotation Page*.
-##### 7. Make annotation and upload them to training set
+##### 10. Go to *Embedding Page*, hover over a dot, and direct to annotation page to make annotations
+Here is a sample usage of using embed table to help direct to annotation regions.
+
 <div align="center">
-    <img src="images/UserManual_Embed_Direct.gif"/>
-    <em>Demo for step 6 and step 7</em>
+    <img src="AndrewBlog/User_View_Embed.png"/>
 </div>
+
+Users can also decide where to annotate by moving the selection square on the *Annotation Page*.
+##### 11. Make annotation and upload them to training set
+<div align="center">
+    <img src="AndrewBlog/Tubule_annotation.gif"/>
+</div>
+
+The annotations would be saved under the *mask* folder; the annotation ROI would be saved under the *roi_mask* folder.
 
 ##### 8. Train a classifier, and then check prediction results when the model is ready
 Like the red arrow shows, the user clicks on *Retrain Dl From base* to train a new model.
@@ -162,7 +171,7 @@ As the blue arrow points, the prediction result is *red*, indicating that the pr
 see [Navigation Bar](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#navigation-bar-)
 
 <div align="center">
-    <img src="images/UserManual_Ready_To_Train.png"/>
+    <img src="AndrewBlog/User_Check_Prediction.png"/>
 </div>
 
 #### 9. Select a patch from the image, import the deep learning output, and modify based on that.
