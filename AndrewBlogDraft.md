@@ -2,9 +2,44 @@ This is a step by step tutorial to demonstrate how QA works. The user needs to i
 
 ### Preparation Steps
 ##### 1. Download Quick Annotator
-The user could download quick annotator from Git Hub @ https://github.com/choosehappy/QuickAnnotator
+The user could download quick annotator from Git Hub 
+```
+   git clone https://github.com/choosehappy/QuickAnnotator.git
+```
 ##### 2. Download WSI slides
+
+In order to download WSI slides from TCGA data portal, we recommend users to use *GDC Data Transfer Tool*. The download link could be found [here](https://gdc.cancer.gov/access-data/gdc-data-transfer-tool).
+Here is the basic usage tutorial:
+```
+C:\Users\Rexy>gdc-client -h
+usage: gdc-client [-h] [--version] {download,upload,settings} ...
+
+The Genomic Data Commons Command Line Client
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+
+commands:
+  {download,upload,settings}
+                        for more information, specify -h after a command
+    download            download data from the GDC
+    upload              upload data to the GDC
+    settings            display default settings
+```
+*Note:* The gdc-client folder should be added to the *PATH* for *Environment Variable*.
+Then the user could download the WSi slides from command line. There are two approaches in general:
+- The user could initiate the download using the GDC Data Transfer Tool by supplying the -m or --manifest option with a manifest file:
+```
+    gdc-client download -m  /Users/JohnDoe/Downloads/gdc_manifest_6746fe840d924cf623b4634b5ec6c630bd4c06b5.txt
+```
+- The user could use GDC Data Transfer Tool also to download one or more individual files using UUID(s) instead of a manifest file:
+```
+    gdc-client download e5976406-473a-4fbd-8c97-e95187cdc1bd fb3e261b-92ac-4027-b4d9-eb971a92a4c3
+```
+
 The user could download TCGA-COAD WSI slides @ https://portal.gdc.cancer.gov/projects/TCGA-COAD. Note: we recommend users to start with diagnostics slides for better training purposes.
+
 ##### 3. Divide Whole Slide Images into image tiles
 Open *cli* folder and use *extract_tiles_from_wsi_openslide.py* to divide WSI into smaller tiles. Here is a basic usage tutorial.
 ```
