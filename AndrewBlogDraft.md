@@ -167,8 +167,8 @@ Here is a sample usage of using embed table to help direct to annotation regions
 <div align="center">
     <img src="AndrewBlog/User_View_Embed.png"/>
 </div>
+In the embedding plot, every 256x256 patch is represented in form of a circle dot, different colors indicating groups of patches of different image tiles. When hovering over a dot, a preview of the patch is shown and subsequently clicking on the dot takes the user to the [annotation page](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page) centered around that patch. This practice helps the user to train a robust classifier in a more efficient approach. See more details about [Best Practice](https://github.com/choosehappy/QuickAnnotator/wiki/Best-Practice) to use Quick Annotator (QA) more robustly and efficiently.
 
-Users can also decide where to annotate by moving the selection square on the *Annotation Page*.
 ##### 11. Make annotation and upload them to training set
 <div align="center">
     <img src="AndrewBlog/Tubule_annotation.gif"/>
@@ -201,6 +201,13 @@ For example, in our first round result, the prediction gives good reulsts on the
 <div align="center">
     <img src="AndrewBlog/Tubule_Where_to_correct.png"/>
 </div>
+
+In this phase, it is very common for users to switch viewing *Original images*, *Annotation layers*, and *Prediction layers*. User could do this by using short cut rather than clicking around on the *Navigation bar*
+
+Users can use these layer switches to decide what to look at on the annotation page. All switches have related short cut keys.
+- *Image Information (I)*: the switch for the information box with short cut key *I*.
+- *Annotation (Q)*: the switch for *annotation layer* with short cut key *Q*. 
+- *Prediction (W)*: the switch for *prediction layer* with short cut key *W*.
 
 ##### 15. Largely Accept Predictions.
 When the model is trained well enough, the user could start to largely accept prediction result, saving annotation times in magnitudes.
