@@ -152,7 +152,7 @@ Note: the schema should be *HTTP* instead of *HTTPS*.
 </div>
 
 ### Annotation and Training Steps
-##### 9. Follow instruction on the page: Make Patches, (Re)train Model 0, Embed Patches, View Embedding
+##### 9. Follow instruction on the page: Click on Make Patches(red), (Re)train Model 0(yellow), Embed Patches(blue), View Embedding(green)
 
 The image below shows, make patches successfully completed.
 <div align="center">
