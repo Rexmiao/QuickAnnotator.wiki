@@ -6,122 +6,16 @@ The user could download quick annotator from Git Hub
 ```
    git clone https://github.com/choosehappy/QuickAnnotator.git
 ```
-##### 2. Download WSI slides
-
-In order to download WSI slides from TCGA data portal, we recommend users to use *GDC Data Transfer Tool*. The download link could be found [here](https://gdc.cancer.gov/access-data/gdc-data-transfer-tool).
-Here is the basic usage tutorial:
+##### 2. Install the packages
+Depending on the CUDA version of computer, the user could install dependent python packages for cuda 10 or cuda 11.
 ```
-PS C:\Users\Rexy> gdc-client download -h
-usage: gdc-client.exe download [-h] [--debug] [--log-file LOG_FILE]
-                               [--color_off] [-t TOKEN_FILE] [-d DIR]
-                               [-s server] [--no-segment-md5sums]
-                               [--no-file-md5sum] [-n N_PROCESSES]
-                               [--http-chunk-size HTTP_CHUNK_SIZE]
-                               [--save-interval SAVE_INTERVAL] [-k]
-                               [--no-related-files] [--no-annotations]
-                               [--no-auto-retry] [--retry-amount RETRY_AMOUNT]
-                               [--wait-time WAIT_TIME] [--latest]
-                               [--config FILE] [-m MANIFEST]
-                               [file_id [file_id ...]]
-
-positional arguments:
-  file_id               The GDC UUID of the file(s) to download
-
-optional arguments:
-  -h, --help            show this help message and exit
-  --debug               Enable debug logging. If a failure occurs, the program
-                        will stop.
-  --log-file LOG_FILE   Save logs to file. Amount logged affected by --debug
-  --color_off           Disable colored output
-  -t TOKEN_FILE, --token-file TOKEN_FILE
-                        GDC API auth token file
-  -d DIR, --dir DIR     Directory to download files to. Defaults to current
-                        directory
-  -s server, --server server
-                        The TCP server address server[:port]
-  --no-segment-md5sums  Do not calculate inbound segment md5sums and/or do not
-                        verify md5sums on restart
-  --no-file-md5sum      Do not verify file md5sum after download
-  -n N_PROCESSES, --n-processes N_PROCESSES
-                        Number of client connections.
-  --http-chunk-size HTTP_CHUNK_SIZE, -c HTTP_CHUNK_SIZE
-                        Size in bytes of standard HTTP block size.
-  --save-interval SAVE_INTERVAL
-                        The number of chunks after which to flush state file.
-                        A lower save interval will result in more frequent
-                        printout but lower performance.
-  -k, --no-verify       Perform insecure SSL connection and transfer
-  --no-related-files    Do not download related files.
-  --no-annotations      Do not download annotations.
-  --no-auto-retry       Ask before retrying to download a file
-  --retry-amount RETRY_AMOUNT
-                        Number of times to retry a download
-  --wait-time WAIT_TIME
-                        Amount of seconds to wait before retrying
-  --latest              Download latest version of a file if it exists
-  --config FILE         Path to INI-type config file
-  -m MANIFEST, --manifest MANIFEST
-                        GDC download manifest file
-```
-*Note:* The gdc-client folder should be added to the *PATH* for *Environment Variable*.
-Then the user could download the WSi slides from command line. There are two approaches in general:
-- The user could initiate the download using the GDC Data Transfer Tool by supplying the -m or --manifest option with a manifest file:
-```
-    gdc-client download -m  /Users/JohnDoe/Downloads/gdc_manifest_6746fe840d924cf623b4634b5ec6c630bd4c06b5.txt
-```
-- The user could use GDC Data Transfer Tool also to download one or more individual files using UUID(s) instead of a manifest file:
-```
-    gdc-client download e5976406-473a-4fbd-8c97-e95187cdc1bd fb3e261b-92ac-4027-b4d9-eb971a92a4c3
-```
-Usually the user wants to set the *-d DIR* option when downloading.
-
-The user could use the test data set with the following UUID:
-```
-42839ef5-37cc-468b-94a2-93e69a974f1d
-544845fb-680d-45e5-996e-72f6b784dc66
-e390e2b2-06de-452c-b8d3-431d4ce6b7f8
-c2dc25aa-1fa8-40a3-bf16-e9b12ae942c3
-d86dfeff-4bac-4a06-8966-96b4139f3860
+    cd cuda_11 OR cd cuda_10
+    pip3 install -r requirements.txt
 ```
 
-The user could download TCGA-COAD WSI slides @ https://portal.gdc.cancer.gov/projects/TCGA-COAD. Note: we recommend users to start with diagnostics slides for better training purposes.
-
-##### 3. Divide Whole Slide Images into image tiles
-Open *cli* folder and use *extract_tiles_from_wsi_openslide.py* to divide WSI into smaller tiles. Here is a basic usage tutorial.
-```
-E:\Study\Research\QA\GithubQA\QuickAnnotator\cli>python extract_tiles_from_wsi_openslide.py --help
-usage: extract_tiles_from_wsi_openslide.py [-h] [-p PATCHSIZE]
-                                           [-l OPENSLIDELEVEL] [-o OUTDIR]
-                                           [-b]
-                                           [input_pattern [input_pattern ...]]
-
-Convert image and mask into non-overlapping patches
-
-positional arguments:
-  input_pattern         Input filename pattern (try: *.png), or txt file
-                        containing list of files
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -p PATCHSIZE, --patchsize PATCHSIZE
-                        Patchsize, default 256
-  -l OPENSLIDELEVEL, --openslidelevel OPENSLIDELEVEL
-                        openslide level to use
-  -o OUTDIR, --outdir OUTDIR
-                        Target output directory
-  -b, --bgremoved       Don't save patches which are considered background,
-                        useful for TMAs
-```
-The user should specify each parameter respectively. A sample command would be 
-``` 
-    python extract_tiles_from_wsi_openslide.py -l2 -b -p1000 C:\Users\Rexy\Downloads\gdc_download_20201103_102437.202748\544845fb-680d-45e5-996e-72f6b784dc66\TCGA-CM-4746-01Z-00-DX1.c83b9795-bf45-4100-9052-a7e485e0f770.svs
-```
-
-<div align="center">
-    <img src="AndrewBlog/Tubule_slides_library.png"/>
-</div>
-
-This is a sample image tiles divided from a WSI images.
+##### 3. Download Sample Images
+User could download sample images
+- <a href="AndrewBlog/TubuleSample.zip" download>Tubule Samples</a> 
 
 ##### 4. Setting configure file
 The user would like to set the configuration file, *QuickAnnotator\config\config.ini*
