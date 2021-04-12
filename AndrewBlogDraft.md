@@ -17,6 +17,7 @@ Depending on the CUDA version of computer, the user could install dependent pyth
 User could download sample images
 - <a href="AndrewBlog/TubuleSample.zip" download>Tubule Samples</a> 
 
+These images are downloaded as Whole Slide Images and segmented into smaller tiles. Details could be found [here](https://github.com/choosehappy/QuickAnnotator/wiki/User-Manual#1-divide-whole-slide-images-into-image-tiles) and [here](https://github.com/choosehappy/QuickAnnotator/wiki/Frequently-Asked-Questions#how-to-use-gdc-data-transfer-tool).
 ##### 4. Setting configure file
 The user would like to set the configuration file, *QuickAnnotator\config\config.ini*
 - User should pay attention to the assigned *gpuid*, default 0 standing for the first available GPU in the system.
