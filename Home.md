@@ -4,4 +4,4 @@ Welcome to the QuickAnnotator wiki!
 </div>
 
 
-<a id="raw-url" href="https://raw.githubusercontent.com/wiki/Rexmiao/QuickAnnotator/AndrewBlog/GPU_Nvidia_smi.png">Download FILE</a>
+<a id="raw-url" href="https://raw.githubusercontent.com/wiki/Rexmiao/QuickAnnotator/AndrewBlog/GPU_Nvidia_smi.png" download="GPU_Nvidia_smi.png">Download FILE</a>
