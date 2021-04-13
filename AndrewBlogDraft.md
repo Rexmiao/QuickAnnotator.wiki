@@ -1,26 +1,41 @@
-This is a step by step tutorial to demonstrate how QA works. The user needs to install *python3.6* or greater. We are using a small data set from The Cancer Genome Atlas Colon Adenocarcinoma (TCGA-COAD), which could be found @ https://portal.gdc.cancer.gov/projects/TCGA-COAD. TCGA-COAD data collection is part of a larger effort to build a research community focused on connecting cancer phenotypes to genotypes by providing clinical images matched to subjects from The Cancer Genome Atlas (TCGA). We are providing a step by step tutorial for the user to do colorectal tubules histologic annotation starting from WSI images.
+### Introduction 
+Here we will provide a brief step-by-step tutorial to demonstrate how QA works to segment objects, in this case tubules. For convenience, we have extracted a few regions of interest from The Cancer Genome Atlas Colon Adenocarcinoma data (TCGA-COAD), which can be downloaded [here](https://portal.gdc.cancer.gov/projects/TCGA-COAD).
 
 ### Preparation Steps
 ##### 1. Download Quick Annotator
-The user could download quick annotator from Git Hub 
+Begin by cloning QA from its GitHub URL:
 ```
    git clone https://github.com/choosehappy/QuickAnnotator.git
 ```
-##### 2. Install the packages
-Depending on the CUDA version of computer, the user could install dependent python packages for cuda 10 or cuda 11.
+##### 2. Verify CUDA Version
+One can which CUDA version is installed on their system by running on the command line:
 ```
-    cd cuda_11 OR cd cuda_10
+    nvidia-smi
+```
+Which shows in the upper right-hand corner the associated CUDA version:
+<div align="center">
+    <img src="AndrewBlog/GPU_Nvidia_smi.png"/>
+</div>
+
+##### 3. Install requirements packages
+Depending on the CUDA version installed in your environment (see *README.md* for more information), either install the python dependencies associated with CUDA 10 or CUDA 11:
+```
+    cd QuickAnnotator
+    cd cuda_11 *OR* cd cuda_10
     pip3 install -r requirements.txt
 ```
 
-##### 3. Download Sample Images
-User could download sample images
+##### 4. Download Sample Images
+For this tutorial, we’ll be using the provided tubule images available here:
 - <a href="AndrewBlog/TubuleSample.zip" download>Tubule Samples</a> 
 
-These images are downloaded as Whole Slide Images and segmented into smaller tiles. Details could be found [here](https://github.com/choosehappy/QuickAnnotator/wiki/User-Manual#1-divide-whole-slide-images-into-image-tiles) and [here](https://github.com/choosehappy/QuickAnnotator/wiki/Frequently-Asked-Questions#how-to-use-gdc-data-transfer-tool).
-##### 4. Setting configure file
-The user would like to set the configuration file, *QuickAnnotator\config\config.ini*
-- User should pay attention to the assigned *gpuid*, default 0 standing for the first available GPU in the system.
+These images were originally downloaded as Whole Slide Images and divided into smaller tiles. Details could be found [here](https://github.com/choosehappy/QuickAnnotator/wiki/User-Manual#1-divide-whole-slide-images-into-image-tiles) and [here](https://github.com/choosehappy/QuickAnnotator/wiki/Frequently-Asked-Questions#how-to-use-gdc-data-transfer-tool).
+
+##### 4. Modifying configuration file
+The configuration file for QA is located here: *QuickAnnotator\config\config.ini*
+
+A few brief points worth discussing are noted below:
+- One should pay attention to which *gpuid* is assigned. In our case, default 0 implies that the first available GPU in the system will be used. This parameter is passed directly to Pytorch, so similar attributes apply. (e.g. [here](https://discuss.pytorch.org/t/how-to-change-the-default-device-of-gpu-device-ids-0/1041/21))
 ```
     [cuda]
     gpuid = 0
