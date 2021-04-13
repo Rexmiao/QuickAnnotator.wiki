@@ -112,22 +112,21 @@ You could add the image in *Drop files here or click to upload* (green circle)
 </div>
 
 ### Annotation and Training Steps
-##### 9. Follow instruction on the page: Click on Make Patches(red), (Re)train Model 0(yellow), Embed Patches(blue), View Embedding(green)
+##### 9. Follow instruction on the page by clicking the buttons in order
 
-The image below shows, make patches successfully completed.
+Begin by clicking on *Make Patches* (red arrow), when completed *(Re)train Model 0* (yellow arrow) will become enabled, where *(Re)train Model* initialize the [AutoEncoder](https://github.com/choosehappy/QuickAnnotator/wiki/Image-List-Page#retrain-model-0).
 <div align="center">
     <img src="AndrewBlog/User_Make_Patches.png"/>
 </div>
 
-The next step is *(Re)train Model* which trains for [AutoEncoder](https://github.com/choosehappy/QuickAnnotator/wiki/Image-List-Page#retrain-model-0). When the *AutoEncoder* is ready, the user will *Embed Patches* and *View Embedding*, which directs the user to *Embedding Page*.
+After the (Re)train Model process is completed, click on *Embed Patches* (blue arrow) followed by *View Embedding* (green arrow), which redirects the user to *Embedding Page*.
 
-##### 10. Go to *Embedding Page*, hover over a dot, and direct to annotation page to make annotations
-Here is a sample usage of using embed table to help direct to annotation regions.
-
+##### 10. On the *Embedding Page*, hovering over a dot shows an ROI and clicking on the dot redirects you to annotation page of that ROI
 <div align="center">
     <img src="AndrewBlog/User_View_Embed.png"/>
 </div>
-In the embedding plot, every 256x256 patch is represented in form of a circle dot, different colors indicating groups of patches of different image tiles. When hovering over a dot, a preview of the patch is shown and subsequently clicking on the dot takes the user to the [annotation page](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page) centered around that patch. This practice helps the user to train a robust classifier in a more efficient approach. See more details about [Best Practice](https://github.com/choosehappy/QuickAnnotator/wiki/Best-Practice) to use Quick Annotator (QA) more robustly and efficiently.
+
+In this embedding plot, patches of size 256×256 are represented as dots. The color of the dot corresponds from the image which the smaller patch came from. When hovering over a dot, a preview of the patch is shown and subsequently clicking on the dot takes the user to the [annotation page](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page) centered around that patch. A more detailed discussion of how this functionality can help the user to train a robust classifier in a more efficient approach is discussed in the [Best Practice](https://github.com/choosehappy/QuickAnnotator/wiki/Best-Practice) section of the wiki.
 
 ##### 11. Make annotation and upload them to training set
 <div align="center">
