@@ -128,7 +128,12 @@ After the (Re)train Model process is completed, click on *Embed Patches* (blue a
 
 In this embedding plot, patches of size 256×256 are represented as dots. The color of the dot corresponds from the image which the smaller patch came from. When hovering over a dot, a preview of the patch is shown and subsequently clicking on the dot takes the user to the [annotation page](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page) centered around that patch. A more detailed discussion of how this functionality can help the user to train a robust classifier in a more efficient approach is discussed in the [Best Practice](https://github.com/choosehappy/QuickAnnotator/wiki/Best-Practice) section of the wiki.
 
-##### 11. Make annotation and upload them to training set
+##### 11. Make annotation and upload them to training/test set
+
+<div align="center">
+    <img src="AndrewBlog/User_Annotate_Add_Train_Test.png"/>
+</div>
+
 <div align="center">
     <img src="AndrewBlog/Tubule_annotation.gif"/>
 </div>
