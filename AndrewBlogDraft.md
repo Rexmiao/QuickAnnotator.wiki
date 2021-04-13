@@ -96,8 +96,19 @@ Where 5555 is the port number you defined above in the *config.ini* file.
 Note: the protocol should be ***HTTP*** instead of ***HTTPS***.
 
 ##### 8. Create a new project, add images to the project
+You need to click on *Add Project* button (red arrow) to create a new project in QA:
 <div align="center">
-    <img src="AndrewBlog/User_Create_Project.png"/>
+    <img src="AndrewBlog/User_Create_Project1.png"/>
+</div>
+
+Then, you can click on the Project Name (red circle) and going into the project:
+<div align="center">
+    <img src="AndrewBlog/User_Create_Project2.png"/>
+</div>
+
+You could add the image in *Drop files here or click to upload* (green circle)
+<div align="center">
+    <img src="AndrewBlog/User_Create_Project3.png"/>
 </div>
 
 ### Annotation and Training Steps
