@@ -31,7 +31,7 @@ For this tutorial, we’ll be using the provided tubule images available here:
 
 These images were originally downloaded as Whole Slide Images and divided into smaller tiles. Details could be found [here](https://github.com/choosehappy/QuickAnnotator/wiki/User-Manual#1-divide-whole-slide-images-into-image-tiles) and [here](https://github.com/choosehappy/QuickAnnotator/wiki/Frequently-Asked-Questions#how-to-use-gdc-data-transfer-tool).
 
-##### 4. Modifying configuration file
+##### 5. Modifying configuration file
 The configuration file for QA is located here: *QuickAnnotator\config\config.ini*
 
 A few brief points worth discussing are noted below:
@@ -40,7 +40,7 @@ A few brief points worth discussing are noted below:
     [cuda]
     gpuid = 0
 ```
-- User could set *numepochs, num_epochs_earlystop, num_min_epochs* parameters, which could be adjusted based how much training the user would like to apply. These set of parameters could be adjusted in two functions: *train_ae*, training auto encoder and *train_tl*, training with annotations.
+- You have the option to modify *numepochs, num_epochs_earlystop, num_min_epochs* parameters, which adjust how long the model training takes place for. In general, the defaults are acceptable for small projects, and this tutorial. There are two different processes which take advantage of these properties and are noted in their respective sections: *train_ae* which trains the baseline autoencoder and *train_tl*, which performs supervised transfer learning using user-generated annotations.
 ```
     [train_ae]
     numepochs = 1000
@@ -51,6 +51,8 @@ A few brief points worth discussing are noted below:
     patchsize =  ${common:patchsize}
     #-1 implies either 0 for windows, for number of cpus for linux
     numworkers = 0
+```
+```
     [train_tl]
     numepochs = 1000
     num_epochs_earlystop = 100
@@ -64,7 +66,7 @@ A few brief points worth discussing are noted below:
     numworkers = 0
     fillbatch = True
 ```
-- The user should change the *port* in order to access the QuickAnnotator properly. This is very common when running QuickAnnotator on a server
+- You may need to change the port which QA runs on, if it is occupied by another process. This is especially common when running QA on a shared server:
 ````
     [flask]
     debug = False
@@ -73,35 +75,26 @@ A few brief points worth discussing are noted below:
     log_level = DEBUG
 ````
 
-More advanced usage could be found on the Github @ https://github.com/choosehappy/QuickAnnotator/wiki.
+More advanced usage could be found on the GitHub Wiki
 
-##### 5. Check GPU usage:
-User could verify GPU supports with 
-```
-    nvidia-smi
-```
-When the cuda is successfully enabled, it should be 
-<div align="center">
-    <img src="AndrewBlog/GPU_Nvidia_smi.png"/>
-</div>
+@https://github.com/choosehappy/QuickAnnotator/wiki.
 
-Note: this assumes that the Quick Annotator is installed and ran from local computer. Details about setting up environment could be found @ https://github.com/choosehappy/QuickAnnotator.
 
-### Uploading Steps
-##### 6. Open terminal, go to QuickAnnotator's directory
+### Starting QA and Uploading Sample Images
+##### 6. Open a command terminal and start QA from the QA directory
 ```
-    cd quick_annotator
     python QA.py
 ``` 
-Note: this assumes that the Quick Annotator is installed and ran from local computer. Details about setting up environment could be found @ https://github.com/choosehappy/QuickAnnotator.
+Note: this assumes an installation of QA into the base operating system. Details re- garding environment, or docker, setup can be found: @https://github.com/choosehappy/QuickAnnotator/blob/main/README.md.
 
-##### 7. Open Chrome, go to
+##### 7. Open Chrome, and navigate to:
 ```
     http://localhost:5555
 ```
-The user could change the port number in the *config.ini* file. 
+Where 5555 is the port number you defined above in the *config.ini* file. 
 
-Note: the schema should be *HTTP* instead of *HTTPS*.
+Note: the protocol should be ***HTTP*** instead of ***HTTPS***.
+
 ##### 8. Create a new project, add images to the project
 <div align="center">
     <img src="AndrewBlog/User_Create_Project.png"/>
