@@ -136,7 +136,7 @@ After making annotation, the you could click on *Upload complete annotation* (re
     <img src="AndrewBlog/User_Annotate_Add_Train_Test.png"/>
 </div>
 
-Here is an animated example of making annotations and uploading to *testing* set.
+- Here is an animated example of making annotations and uploading to *testing* set.
 
 <div align="center">
     <img src="AndrewBlog/Tubule_annotation.gif"/>
@@ -149,17 +149,20 @@ After making annotations and upload them to appropriate dataset, you may click o
 
 As the blue arrow points, the prediction result is *red*, indicating that the prediction layer is not available since there is no model available.
 
-see [Navigation Bar](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#navigation-bar-)
+The Navigation Bar (green rectangle box) consists of function buttons, layer switches, and status indicators. (See details [here](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#navigation-bar-))
 
 <div align="center">
     <img src="AndrewBlog/User_Check_Prediction.png"/>
 </div>
 
-#### 13. Select a patch from the image, import the deep learning output, and modify based on that.
-See more details [here](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#annotation-window-).
+#### 13. Import the DL output, and modify based on that.
+When the DL model is ready, you may generate a prediction mask based on your latest deep learning model. Since you only had very limited amount of annotation data, the DL model would not generate perfect result. However, you could select a patch from the image, import the deep learning output, and modify based on the prediction result. This will be faster than making semantic annotations.
+
 <div align="center">
     <img src="AndrewBlog/Tubule_correction.gif"/>
 </div>
+
+There are more details about the *Annotation Window*, which could be found [here](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#annotation-window-).
 
 ##### 14. Repeat 10-13.
 The essential task of QA is to quickly generate histologic annotations with minial training data and time. This step is to develop a sophisticated enough model to rapidly bootstrap annotations.
@@ -178,10 +181,14 @@ Users can use these layer switches to decide what to look at on the annotation p
 - *Prediction (W)*: the switch for *prediction layer* with short cut key *W*.
 
 ##### 15. Largely Accept Predictions.
-When the model is trained well enough, the user could start to largely accept prediction result, saving annotation times in magnitudes.
+When the model is trained well enough, the user could start to largely accept prediction result, saving annotation times in magnitudes. As shown in the animation below, the prediction result is ready to upload to training/testing dataset with minimal modification.
 <div align="center">
     <img src="AndrewBlog/Tubule_Largely_Accept.gif"/>
 </div>
 
-#### 16. Download DL model, output, or annotation files by clicking Download in the top menu bar.
-The user could also export their annotations work including masks, prediction, and trained models.
+#### 16. Download DL model, output, or annotation files
+QA also provides download features so that QA's work could applied on other applications. So you may export the annotation works including annotation masks (blue circle), prediction mask (yellow circle), and trained model (red circle).
+
+<div align="center">
+    <img src="AndrewBlog/User_Download_Button.png"/>
+</div>
