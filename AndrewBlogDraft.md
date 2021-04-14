@@ -129,9 +129,9 @@ After the (Re)train Model process is completed, click on *Embed Patches* (blue a
 In this embedding plot, patches of size 256×256 are represented as dots. The color of the dot corresponds from the image which the smaller patch came from. When hovering over a dot, a preview of the patch is shown and subsequently clicking on the dot takes the user to the [annotation page](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page) centered around that patch. A more detailed discussion of how this functionality can help the user to train a robust classifier in a more efficient approach is discussed in the [Best Practice](https://github.com/choosehappy/QuickAnnotator/wiki/Best-Practice) section of the wiki.
 
 ##### 11. Make annotation and upload them to training/test set
-In a dataset, a training set is implemented to build up a model, while a testing set is to validate the model built. In order to train a deep learning model in QA, the user need to at least annotate 1 training set and 1 testing set. (Preferably at least 1 testing set and 2 training sets)
+In a dataset, a training set is implemented to build up a model, while a testing set is to validate the model built. In order to train a deep learning model (Step 12) in QA, the user need to at least annotate 1 training set and 1 testing set. (Preferably at least 1 testing set and 2 training sets)
 
-After making annotation, the user could click on *Upload complete annotation* (red circle) and then select upload this annotation to either *training* (blue arrow) or *testing* (green arrow) dataset.
+After making annotation, the you could click on *Upload complete annotation* (red circle) and then select upload this annotation to either *training* (blue arrow) or *testing* (green arrow) dataset.
 <div align="center">
     <img src="AndrewBlog/User_Annotate_Add_Train_Test.png"/>
 </div>
@@ -145,7 +145,7 @@ Here is an animated example of making annotations and uploading to *testing* set
 The annotations would be saved under the *QuickAnnotator\projects\{project_name}\mask* folder; the annotation ROI would be saved under the *QuickAnnotator\projects\{project_name}\roi_mask* folder.
 
 ##### 12. Train a classifier, and then check prediction results when the model is ready
-Like the red arrow shows, the user clicks on *Retrain Dl From base* to train a new model.
+After making annotations and upload them to appropriate dataset, you may click on *Retrain DL From base* (red arrow) to train a new model.
 
 As the blue arrow points, the prediction result is *red*, indicating that the prediction layer is not available since there is no model available.
 
